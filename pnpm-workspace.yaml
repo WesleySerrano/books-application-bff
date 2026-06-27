@@ -1,0 +1,4 @@
+allowBuilds:
+  '@apollo/protobufjs': false
+  protobufjs: set this to true or false
+  unrs-resolver: false

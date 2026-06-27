@@ -1,0 +1,9 @@
+type Book {
+    id: ID!
+    name: String
+}
+
+type Query {
+    getBook(id: String!): Book
+    getBooks: [Book]
+}
