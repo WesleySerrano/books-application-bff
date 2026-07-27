@@ -1,3 +1,4 @@
+The BFF acts as the security boundary. Browser authentication is handled via secure sessions, while downstream services receive validated identity context
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>

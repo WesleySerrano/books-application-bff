@@ -1,0 +1,11 @@
+type Auth {
+    iat: Int
+    exp: Int
+    given_name: String
+    family_name: String
+    email: String
+}
+
+type Query {
+    login(username: String!, password: String!): Auth
+}

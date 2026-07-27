@@ -10,7 +10,7 @@ import { lastValueFrom } from "rxjs";
 
 @Resolver(() => Book)
 export default class BooksResolver implements IQuery {
-    private bookGrpcService: BookGrpcServiceClient;
+    private bookGrpcService!: BookGrpcServiceClient;
 
     constructor(@Inject(BOOKS_CATALOG_SERVICE) private client: ClientGrpc) { }
 
@@ -34,7 +34,7 @@ export default class BooksResolver implements IQuery {
         const metadata = new Metadata();
         metadata.add('Authorization', authHeader);
    
-        return (await lastValueFrom(this.bookGrpcService.requestBooks({}, metadata))).books
+        return ((await lastValueFrom(this.bookGrpcService.requestBooks({}, metadata))).books || [])
         .map((b) => ({ id: b.id, name: b.name }));
     }
 }
